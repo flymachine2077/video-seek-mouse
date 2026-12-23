@@ -13,7 +13,7 @@ Token 只用于调用 GitHub API 创建仓库；git push 时如果弹出登录�
 #>
 [CmdletBinding()]
 param(
-    [string]$RepoName = 'mouse-side-button-speed',
+    [string]$RepoName = 'video-seek-mouse',
     [ValidateSet('public', 'private')]
     [string]$Visibility = 'public',
     [string]$RepoUrl = '',
@@ -62,7 +62,7 @@ if (-not $RepoUrl) {
         Authorization          = "Bearer $Token"
         Accept                 = 'application/vnd.github+json'
         'X-GitHub-Api-Version' = '2022-11-28'
-        'User-Agent'           = 'mouse-side-button-speed-upload'
+        'User-Agent'           = 'video-seek-mouse-upload'
     }
 
     try {

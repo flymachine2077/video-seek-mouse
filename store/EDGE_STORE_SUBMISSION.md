@@ -2,7 +2,7 @@
 
 ## 上传文件
 
-- 扩展包：Release 附件 `mouse-side-button-speed-1.0-edge.zip`（本地构建输出在 `dist/`；`manifest.json` 位于 ZIP 根目录）
+- 扩展包：Release 附件 `video-seek-mouse-1.0.zip`（本地构建输出在 `dist/`；`manifest.json` 位于 ZIP 根目录）
 - 商店 Logo：`store/logo-128.png`（128×128，1:1）
 - 屏幕截图（5 张，均为 1280×800、24 位 RGB PNG、无透明层）：
   - `store/screenshots/01-side-buttons.png`
@@ -81,7 +81,7 @@
 
 ## 提交前检查
 
-- [ ] 上传 `mouse-side-button-speed-1.0-edge.zip`（Release 附件 / 本地 `dist/`）
+- [ ] 上传 `video-seek-mouse-1.0.zip`（Release 附件 / 本地 `dist/`）
 - [ ] 上传 `store/logo-128.png` 作为 Extension logo
 - [ ] 上传 `store/screenshots/` 下的 5 张屏幕截图
 - [ ] 上传 `store/promo-small-440x280.png` 作为小型宣传图块

@@ -423,7 +423,7 @@ h1 {
   box-shadow: 0 16px 40px rgba(18, 77, 140, .15);
 }
 .float-card b { display: block; color: #142c4c; font-size: 12px; }
-.float-card span { display: block; margin-top: 2px; color: #7b8ca3; font-size: 10px; }
+.float-card > div > span { display: block; margin-top: 2px; color: #7b8ca3; font-size: 10px; }
 .mini-key {
   display: grid;
   place-items: center;
