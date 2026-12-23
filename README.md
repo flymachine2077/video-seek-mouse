@@ -14,13 +14,14 @@
 ## 安装
 </div>
 
-### 从Chrome商店安装
+### ~~从Edge / Chrome商店安装~~
 
 扩展上架后，可在 应用商店 搜索「`鼠标侧键倍速`」安装。
 
-### 手动安装（Edge / Chrome）
+## 手动安装
+### Edge / Chrome 扩展 (推荐)
 
-1. 下载 Release 中的 `video-seek-mouse-1.0.zip` 并解压，或获取本项目源码。
+1. 下载 Release 中的 `video-seek-mouse-browserplugin-X.0.zip` 并解压，或获取本项目源码。
 2. 打开 `edge://extensions` 或 `chrome://extensions`，开启「开发人员模式」。
 3. 点击「加载已解压的扩展程序」：
    - 使用 Release 包：选择解压后包含 `manifest.json` 的文件夹；
@@ -29,6 +30,20 @@
 5. 更新后，在扩展管理页点击「重新加载」，再刷新已打开的视频页（`Ctrl+F5`）。
 
 使用 `file://` 本地视频时，需要在扩展详情页开启「`允许访问文件 URL`」。
+
+### Tampermonkey脚本
+1. 在 Edge 或 Chrome 中安装 Tampermonkey 扩展。
+2. 点击浏览器工具栏的 Tampermonkey 图标 → 管理面板 / Dashboard。
+3. 点击 `添加新脚本 / Create a new script`。
+4. 删除编辑器里的默认模板，把 `video-seek-mouse-tampermonkey-X.0.js` 的全部内容（包括开头的 // ==UserScript== 元数据）粘贴进去。
+5. 按 Ctrl+S 保存。
+6. 打开包含视频的网页并刷新页面，脚本会自动生效。
+
+
+也可以直接把 .user.js 文件拖进 Tampermonkey 管理面板，或者用管理面板里的“导入文件”功能导入。
+
+### 注意！Tampermonkey版暂时没有设置界面
+
 <div align="center">
 
 
@@ -48,7 +63,7 @@
 - **设置**：点击工具栏扩展图标打开设置，修改后自动保存并立即生效。
   - 「全局设置」：跳转秒数、长按判定、倒带参数、倍速范围、toast、动画、视频判定与调试日志。
   - 「单独网站设置」：禁用当前网站的扩展、启用本站独立配置、单独保存本站 toast 位置与大小、清除本站记住的倍速。
-  - 最高倍速为`10倍`，最低倍速为`0.3倍`。
+  - 最高倍速为`10倍`（默认为5倍），最低倍速为`0.3倍`。
 - **恢复默认**：点击设置底部的「恢复默认」，会同时清空网站独立配置和记忆倍速。
 ---
 <div align="center">
