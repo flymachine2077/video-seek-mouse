@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sidebtn-iframe-top</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #101318; color: #fff; overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100vw; height: 100vh; border: 0; background: #000; }
+</style>
+</head>
+<body>
+<iframe id="fr"></iframe>
+<script>
+(() => {
+  const q = new URLSearchParams(location.search);
+  const mode = q.get('mode') || 'IFRTOP';
+  document.title = 'sidebtn-' + mode;
+  const child = q.get('child') || 'http://127.0.0.1:8765/clean?mode=IFR';
+  document.getElementById('fr').src = child;
+  function send(kind, extra) {
+    const data = Object.assign({ kind, mode, t: Date.now() }, extra || {});
+    try { navigator.sendBeacon('/log', JSON.stringify(data)); } catch (_) {}
+  }
+  send('top-load', { child });
+  let lastKey = '';
+  setInterval(() => {
+    const h = document.querySelector('[popover]');
+    if (!h) return;
+    const sr = h.shadowRoot;
+    const el = sr && sr.querySelector ? sr.querySelector('.sidebtn-osd') : null;
+    const bd = sr && sr.querySelector ? sr.querySelector('.sidebtn-badge') : null;
+    const fx = sr && sr.querySelector ? sr.querySelector('.sidebtn-fx') : null;
+    const txt = el && el.dataset && el.dataset.text ? el.dataset.text : (el ? el.textContent.trim() : '');
+    const es = el ? getComputedStyle(el) : null;
+    const bcs = bd ? getComputedStyle(bd) : null;
+    const open = h.matches(':popover-open');
+    const badgeOn = !!(bd && bd.classList.contains('on'));
+    const key = [open, txt, es ? es.opacity : '', el ? el.className : '', fx ? fx.className : '', bd ? bd.className : '', bd ? bd.textContent : '', bcs ? bcs.opacity : ''].join('|');
+    if (key === lastKey) return;
+    lastKey = key;
+    send('topstate', {
+      open, text: txt,
+      osdClass: el ? el.className : '', osdOpacity: es ? es.opacity : '',
+      fxClass: fx ? fx.className : '',
+      badge: bd ? { cls: bd.className, on: badgeOn, text: bd.textContent, opacity: bcs.opacity } : null,
+    });
+  }, 100);
+})();
+</script>
+</body>
+</html>

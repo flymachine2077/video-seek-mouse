@@ -1,0 +1,5 @@
+/backup-*/
+/dist/
+/_tmp/
+/_sidebtn-test/log.jsonl
+*.zip

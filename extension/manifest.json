@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "鼠标侧键倍速",
+  "version": "1.0",
+  "description": "鼠标侧键直接控制网页视频：短按 ±5 秒；长按倍速（滚轮 0.3~5×）/ 可调倒带；iframe 内嵌播放器支持；按网站独立配置/禁用/记住锁定倍速；锁定常驻徽标；toast 自由宽高（最小尺寸）与独立动画开关",
+  "permissions": ["storage", "activeTab"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "鼠标侧键倍速 设置",
+    "default_popup": "options.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*/*", "file:///*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "mouse-side-button-speed@f1ym4ch1n3",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sidebtn-plain</title>
+<style>html,body{margin:0;height:100%;background:#202020;color:#fff;font:16px system-ui}#pad{display:grid;place-items:center;height:100%}</style>
+</head>
+<body>
+<div id="pad">NO VIDEO</div>
+<script>
+(() => {
+  const mode = new URLSearchParams(location.search).get('mode') || 'P';
+  document.title = 'sidebtn-' + mode;
+  function send(kind, extra) {
+    const data = Object.assign({ kind, mode, href: location.href, t: Date.now() }, extra || {});
+    try { navigator.sendBeacon('/log', JSON.stringify(data)); } catch (_) {}
+  }
+  history.replaceState({ s: 0 }, '', location.pathname + '?mode=' + mode + '&s=0');
+  history.pushState({ s: 1 }, '', location.pathname + '?mode=' + mode + '&s=1');
+  addEventListener('popstate', (e) => send('popstate', { state: e.state, href: location.href }));
+  send('load');
+  let lastKey = '';
+  setInterval(() => {
+    const h = document.querySelector('[popover]');
+    if (!h) return;
+    const sr = h.shadowRoot;
+    const txt = sr ? (sr.textContent || '').trim() : '';
+    const open = h.matches(':popover-open');
+    if (!open || !txt) return;
+    const cs = getComputedStyle(h);
+    const key = [txt, cs.display, cs.visibility, cs.opacity].join('|');
+    if (key === lastKey) return;
+    lastKey = key;
+    send('osdstate', { text: txt, open, display: cs.display, visibility: cs.visibility, opacity: cs.opacity });
+  }, 100);
+  setTimeout(() => send('alive'), 1200);
+})();
+</script>
+</body>
+</html>

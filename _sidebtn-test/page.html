@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sidebtn-test</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #202020; color: #fff; font: 16px system-ui; }
+  #pad { position: absolute; inset: 0; display: grid; place-items: center; user-select: none; }
+</style>
+</head>
+<body>
+<div id="pad">SIDE-BUTTON TEST</div>
+<script>
+(() => {
+  const mode = new URLSearchParams(location.search).get('mode') || 'none';
+  function send(kind, extra) {
+    const data = Object.assign({ kind, mode, href: location.href, t: Date.now() }, extra || {});
+    try { navigator.sendBeacon('/log', JSON.stringify(data)); } catch (e) {}
+  }
+  send('load');
+  history.replaceState({ s: 0 }, '', location.pathname + '?mode=' + mode + '&s=0');
+  history.pushState({ s: 1 }, '', location.pathname + '?mode=' + mode + '&s=1');
+  history.pushState({ s: 2 }, '', location.pathname + '?mode=' + mode + '&s=2');
+  addEventListener('popstate', (e) => send('popstate', { state: e.state }));
+
+  function shouldPrevent(type) {
+    if (mode === 'both') return true;
+    if (mode === 'all') return true;
+    if (mode === 'mousedown') return type === 'mousedown';
+    if (mode === 'mouseup') return type === 'mouseup' || type === 'auxclick';
+    if (mode === 'downup') return type === 'mousedown' || type === 'mouseup' || type === 'auxclick';
+    if (mode === 'pointerdown') return type === 'pointerdown';
+    if (mode === 'pointerup') return type === 'pointerup' || type === 'auxclick';
+    return false;
+  }
+  for (const type of ['pointerdown', 'mousedown', 'mouseup', 'pointerup', 'auxclick', 'click']) {
+    addEventListener(type, (e) => {
+      if (e.button !== 3 && e.button !== 4) {
+        if (type === 'mousedown') send('anydown', { button: e.button, x: e.clientX, y: e.clientY });
+        return;
+      }
+      const before = e.defaultPrevented;
+      if (shouldPrevent(type)) e.preventDefault();
+      send('ev', {
+        type: type,
+        button: e.button,
+        buttons: e.buttons,
+        canceledBefore: before,
+        canceledAfter: e.defaultPrevented,
+        x: e.clientX,
+        y: e.clientY
+      });
+    }, true);
+  }
+  setTimeout(() => send('alive', { href: location.href }), 1200);
+})();
+</script>
+</body>
+</html>

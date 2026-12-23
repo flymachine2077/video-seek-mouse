@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鼠标侧键倍速 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main class="shell">
+  <header class="top-shell">
+    <div class="app-title-row">
+      <div class="app-icon" aria-hidden="true">⏩</div>
+      <div class="app-title-copy">
+        <h1>鼠标侧键倍速</h1>
+        <p class="sub">网页视频的鼠标侧键设置</p>
+      </div>
+    </div>
+    <nav class="top-nav" aria-label="设置范围">
+      <button type="button" id="tabGlobal" class="nav-tab is-active" aria-selected="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.7 2.4 4.1 5.3 4.1 8.5s-1.4 6.1-4.1 8.5c-2.7-2.4-4.1-5.3-4.1-8.5s1.4-6.1 4.1-8.5Z"/>
+        </svg>
+        <span>全局设置</span>
+      </button>
+      <button type="button" id="tabSite" class="nav-tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>
+        </svg>
+        <span>单独网站设置</span>
+      </button>
+    </nav>
+  </header>
+
+  <form id="form" autocomplete="off">
+    <section class="card site-card" id="siteCard" hidden>
+      <div class="card-head">
+        <div class="site-heading">
+          <span class="eyebrow">当前网站</span>
+          <div class="site-host-row">
+            <span class="site-dot" aria-hidden="true"></span>
+            <b id="siteHost">检测中…</b>
+          </div>
+        </div>
+        <span id="siteTag" class="site-tag">全局设置</span>
+      </div>
+
+      <p class="empty-note">当前页面不支持按网站配置。请打开普通网站的视频页，再从扩展图标打开本设置。</p>
+
+      <div class="site-controls">
+        <label class="row">
+          <span><b>在此网站禁用扩展</b><small>该网站（含 iframe 内嵌播放器）的侧键全部交还浏览器</small></span>
+          <input id="siteDisabled" type="checkbox" class="switch">
+        </label>
+        <label class="row">
+          <span><b>为此网站启用独立配置</b><small>开启后，本站在下方单独保存一套设置；关闭时沿用全局设置</small></span>
+          <input id="siteCustom" type="checkbox" class="switch">
+        </label>
+        <label class="row">
+          <span><b>toast 位置与大小按本站独立</b><small>开启后，在当前页面拖动 toast 只保存到本站；启用上方独立配置时自动按本站保存</small></span>
+          <input id="siteGeometry" type="checkbox" class="switch">
+        </label>
+        <div class="row">
+          <span><b>本站记住的锁定倍速</b><small id="siteRateNote">尚未记录；锁定倍速时自动记住</small></span>
+          <button type="button" id="btnClearSiteRate">清除</button>
+        </div>
+      </div>
+
+      <div class="scope-hint">
+        <span id="scopeHint">本站沿用全局设置；开启「为此网站启用独立配置」后可单独修改下方设置</span>
+      </div>
+    </section>
+
+    <div id="configWrap" class="config-wrap">
+      <section class="card">
+        <h2>基础控制</h2>
+        <label class="row" data-global-only>
+          <span><b>启用扩展</b><small>全局总开关；关闭后侧键完全交还浏览器</small></span>
+          <input id="enabled" type="checkbox" class="switch">
+        </label>
+        <label class="row">
+          <span><b>短按跳转秒数</b><small>快进 / 快退一次跳多少秒</small></span>
+          <input id="step" type="number" min="1" max="60" step="1">
+        </label>
+        <label class="row">
+          <span><b>长按判定（毫秒）</b><small>按住超过多久进入长按态（50–2000）</small></span>
+          <input id="holdMs" type="number" min="50" max="2000" step="10">
+        </label>
+        <label class="row">
+          <span><b>长按后退侧键倒带</b><small>关闭后长按后退侧键无动作</small></span>
+          <input id="holdRewind" type="checkbox" class="switch">
+        </label>
+        <label class="row">
+          <span><b>倒带每次后退（秒）</b><small>长按后退侧键时每步后退多少秒（0.25–30）</small></span>
+          <input id="rewindStep" type="number" min="0.25" max="30" step="0.25">
+        </label>
+        <label class="row">
+          <span><b>倒带间隔（毫秒）</b><small>长按倒带触发间隔（50–2000ms）</small></span>
+          <input id="rewindInterval" type="number" min="50" max="2000" step="10">
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>倍速</h2>
+
+        <div class="group-label">滚轮倍率</div>
+        <label class="row">
+          <span><b>长按起始倍率</b></span>
+          <input id="holdRate" type="number" min="0.5" max="5" step="0.25">
+        </label>
+        <label class="row">
+          <span><b>最低倍率</b></span>
+          <input id="rateMin" type="number" min="0.1" max="5" step="0.05">
+        </label>
+        <label class="row">
+          <span><b>最高倍率</b></span>
+          <input id="rateMax" type="number" min="0.5" max="10" step="0.05">
+        </label>
+        <label class="row">
+          <span><b>滚轮一格步长</b><small>按住 Shift 变 1/5</small></span>
+          <input id="rateStep" type="number" min="0.05" max="1" step="0.05">
+        </label>
+        <label class="row">
+          <span><b>滚轮灵敏度（deltaY/格）</b></span>
+          <input id="wheelTick" type="number" min="10" max="500" step="10">
+        </label>
+      </section>
+
+      <section class="card" data-global-only>
+        <h2>记忆</h2>
+        <label class="row">
+          <span><b>记住上次倍率</b><small>下次长按直接从上次调到的倍率起步</small></span>
+          <input id="rememberRate" type="checkbox" class="switch">
+        </label>
+        <label class="row">
+          <span><b>记住每个网站的锁定倍速</b><small>锁定过倍速的网站，下次在该站按长按倍速时从记住的倍速起步；不会自行改变正在播放的倍速</small></span>
+          <input id="siteRateMemory" type="checkbox" class="switch">
+        </label>
+        <label class="row">
+          <span><b>打开视频时自动应用记住的倍速</b><small>默认关闭。仅在上方「记住每个网站的锁定倍速」和本站已有记忆值时生效，可能导致打开网站就自动 2×</small></span>
+          <input id="siteRateAutoApply" type="checkbox" class="switch">
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>toast 与播放器</h2>
+
+        <div class="group-label">显示行为</div>
+        <label class="row">
+          <span><b>显示提示（toast）</b><small>用浏览器 Top Layer 显示，可盖住全屏视频</small></span>
+          <input id="osd" type="checkbox" class="switch">
+        </label>
+        <label class="row">
+          <span><b>toast 显示时长</b><small>毫秒（300–5000）；松开侧键后按这个时长淡出</small></span>
+          <input id="osdDuration" type="number" min="300" max="5000" step="100">
+        </label>
+        <label class="row">
+          <span><b>长按倍速时保持 toast 常驻</b><small>长按倍速 / 滚轮调节期间不自动消失，松开后才开始计时淡出</small></span>
+          <input id="holdToastPersist" type="checkbox" class="switch">
+        </label>
+        <label class="row">
+          <span><b>倍速 toast 融入播放器</b><small>普通大小、网页全屏、全屏都显示在播放器区域内；画中画用原生字幕轨显示</small></span>
+          <input id="playerToast" type="checkbox" class="switch">
+        </label>
+        <label class="row">
+          <span><b>接管播放器自带的倍速</b><small>站点自带倍速菜单 / 快捷键 / 脚本改 playbackRate 时，也用本扩展的倍速状态与 toast；锁定倍速仍优先</small></span>
+          <input id="hijackRate" type="checkbox" class="switch">
+        </label>
+
+        <div class="group-label">倍速反馈</div>
+        <label class="row">
+          <span><b>toast 倍速动画</b><small>长按倍速 / 锁定倍速期间，toast 显示脉冲与流光扫过；关闭即静止</small></span>
+          <input id="speedAnim" type="checkbox" class="switch">
+        </label>
+        <label class="row">
+          <span><b>屏幕上下边缘流光动画</b><small>倍速播放期间屏幕上下边缘显示流动速度条纹与发光边框；独立开关</small></span>
+          <input id="edgeAnim" type="checkbox" class="switch">
+        </label>
+        <label class="row">
+          <span><b>锁定倍速常驻小徽标</b><small>锁定后在右下角常驻显示 🔒 倍速；解锁后消失</small></span>
+          <input id="lockBadge" type="checkbox" class="switch">
+        </label>
+
+        <div class="group-label">外观与预览</div>
+        <label class="row">
+          <span><b>toast 风格</b><small>选「自定义…」后可用下面的颜色 / 圆角 / 字号微调</small></span>
+          <select id="osdStyle">
+            <option value="default">默认深色</option>
+            <option value="glass">毛玻璃</option>
+            <option value="liquid">液态玻璃</option>
+            <option value="neon">霓虹</option>
+            <option value="terminal">终端绿</option>
+            <option value="pill">白底胶囊</option>
+            <option value="outline">描边</option>
+            <option value="custom">自定义…</option>
+          </select>
+        </label>
+        <div id="osdCustom" class="custom-grid">
+          <label class="field">
+            <span>背景色（CSS 颜色 / 渐变）</span>
+            <input id="osdBg" type="text" placeholder="rgba(16,16,18,.88)">
+          </label>
+          <label class="field">
+            <span>文字色</span>
+            <input id="osdColor" type="text" placeholder="#ffffff">
+          </label>
+          <label class="field">
+            <span>描边色</span>
+            <input id="osdBorder" type="text" placeholder="rgba(255,255,255,.18)">
+          </label>
+          <label class="field">
+            <span>圆角（px，0–40）</span>
+            <input id="osdRadius" type="number" min="0" max="40" step="1">
+          </label>
+          <label class="field">
+            <span>字号（px，10–36）</span>
+            <input id="osdFontSize" type="number" min="10" max="36" step="1">
+          </label>
+        </div>
+
+        <div class="preview-block">
+          <div class="preview-head">
+            <div>
+              <span class="preview-label">风格 / 动画预览</span>
+              <small>位置与大小在当前页面拖动设置</small>
+            </div>
+            <button type="button" id="btnEditOsd">在当前页面拖动预览</button>
+          </div>
+          <div id="osdPreviewStage" class="preview-stage">
+            <div id="osdPreview">⏩ 2× 倍速 · 滚轮调节</div>
+          </div>
+        </div>
+      </section>
+
+      <details class="card fold-card" id="advancedFold">
+        <summary class="fold-summary">
+          <span class="fold-title">高级设置</span>
+          <small id="advancedHint">视频判定 · 调试日志</small>
+          <span class="fold-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
+          <div class="group-label">视频判定</div>
+          <label class="row">
+            <span><b>只认指针下的视频</b><small>指针不在视频上时侧键交还浏览器</small></span>
+            <input id="pointerOnly" type="checkbox" class="switch">
+          </label>
+          <label class="row">
+            <span><b>预览判定阈值</b><small>默认静音且占屏小于此值的算封面预览（0.01–0.6）</small></span>
+            <input id="previewRatio" type="number" min="0.01" max="0.6" step="0.01">
+          </label>
+          <label class="row">
+            <span><b>主播放器面积阈值</b><small>pointerOnly 关闭时兜底（0.05–0.9）</small></span>
+            <input id="mainAreaRatio" type="number" min="0.05" max="0.9" step="0.05">
+          </label>
+          <label class="row">
+            <span><b>站点锁 currentTime 时回退 ←/→</b><small>部分播放器不允许脚本改 currentTime</small></span>
+            <input id="fallbackKeys" type="checkbox" class="switch">
+          </label>
+
+          <div class="group-label" data-global-only>诊断</div>
+          <label class="row" data-global-only>
+            <span><b>调试日志</b><small>在控制台输出 [sidebtn] 日志</small></span>
+            <input id="debug" type="checkbox" class="switch">
+          </label>
+        </div>
+      </details>
+    </div>
+
+    <div class="bar">
+      <span id="status" class="status">修改后自动保存并立即生效</span>
+      <button type="button" id="btnDefaults">恢复默认</button>
+    </div>
+  </form>
+
+  <footer>设置保存在本机浏览器（chrome.storage.local）。已打开的视频页面会自动应用新设置，无需刷新。</footer>
+</main>
+<script src="options.js"></script>
+</body>
+</html>

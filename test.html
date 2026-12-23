@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>侧键 / 组合键 诊断页</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #14161a; color: #e8eaed;
+         font: 15px/1.6 system-ui, "Segoe UI", sans-serif; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.hint { color: #9aa0a6; margin: 0 0 20px; font-size: 13px; }
+  .wrap { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(320px, 1fr); gap: 20px; }
+  .card { background: #1b1e24; border: 1px solid #2a2f38; border-radius: 12px; padding: 16px; }
+  video { width: 100%; border-radius: 8px; background: #000; aspect-ratio: 16/9; }
+  input[type=file] { margin-top: 12px; color: #9aa0a6; font-size: 13px; }
+  #log { margin: 0; padding: 0; list-style: none; max-height: 46vh; overflow: auto;
+         font: 12.5px/1.7 ui-monospace, Consolas, monospace; }
+  #log li { border-bottom: 1px solid #23272f; padding: 3px 0; white-space: pre-wrap; }
+  .ok { color: #6ee7a8; }
+  .warn { color: #ffd166; }
+  .bad { color: #ff7b72; }
+  .mono { font-family: ui-monospace, Consolas, monospace; }
+</style>
+</head>
+<body>
+<h1>侧键 / 组合键 诊断页</h1>
+<p class="hint">打开 devtools 看 <span class="mono">[sidebtn]</span> 日志。这里显示的是浏览器真正收到的事件，用来确认 AHK / 鼠标驱动有没有把按键送到页面。</p>
+
+<div class="wrap">
+  <div class="card">
+    <video id="v" controls playsinline></video>
+    <input id="f" type="file" accept="video/*">
+    <p class="hint">选一个本地 mp4：短按侧键 = ±5s，长按 = 倍速，长按中滚轮 = 调倍速。<br>
+      鼠标停在视频外面再按，应该走"普通页面"分支。</p>
+  </div>
+  <div class="card">
+    <ul id="log"></ul>
+  </div>
+</div>
+
+<script>
+const log = document.getElementById('log');
+const add = (msg, cls = '') => {
+  const li = document.createElement('li');
+  li.className = cls;
+  li.textContent = `${new Date().toLocaleTimeString('zh-CN', { hour12: false })}  ${msg}`;
+  log.prepend(li);
+  while (log.children.length > 200) log.lastChild.remove();
+};
+
+const v = document.getElementById('v');
+document.getElementById('f').addEventListener('change', (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  v.src = URL.createObjectURL(file);
+  add(`载入 ${file.name}`, 'ok');
+});
+
+for (const type of ['pointerdown', 'mousedown', 'pointerup', 'auxclick', 'contextmenu']) {
+  window.addEventListener(type, (e) => {
+    if (e.button < 2) return;
+    add(`${type}  button=${e.button}  (3=后退键 4=前进键)  defaultPrevented=${e.defaultPrevented}`,
+        e.button === 3 || e.button === 4 ? 'warn' : '');
+  }, true);
+}
+
+const downAt = new Map();
+window.addEventListener('keydown', (e) => {
+  const mods = [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shift', e.metaKey && 'Win']
+    .filter(Boolean).join('+') || '-';
+  const fkey = /^F1[3-9]$|^F2[0-4]$/.test(e.key);
+  if (!fkey && !e.ctrlKey && !e.altKey && !e.metaKey && !e.key.startsWith('Arrow')) return;
+  downAt.set(e.key, performance.now());
+  add(`keydown  key=${e.key}  code=${e.code}  ${mods}${fkey ? '   <= 侧键通道' : ''}`,
+      fkey ? 'ok' : '');
+}, true);
+
+window.addEventListener('keyup', (e) => {
+  const fkey = /^F1[3-9]$|^F2[0-4]$/.test(e.key);
+  if (!fkey) return;
+  const t0 = downAt.get(e.key);
+  const dt = t0 ? Math.round(performance.now() - t0) : -1;
+  const verdict = dt >= 260 ? '长按 → 应倍速/倒带' : '短按 → 应跳 5s';
+  add(`keyup    key=${e.key}  按住 ${dt}ms   ${verdict}`, 'ok');
+}, true);
+
+v.addEventListener('timeupdate', () => {
+  if (v.seeking) return;
+}, { passive: true });
+
+window.addEventListener('wheel', (e) => {
+  add(`wheel    deltaY=${Math.round(e.deltaY)}  defaultPrevented=${e.defaultPrevented}`,
+      e.defaultPrevented ? 'ok' : '');
+}, { passive: true });
+
+add('就绪，等待输入…', 'ok');
+</script>
+</body>
+</html>

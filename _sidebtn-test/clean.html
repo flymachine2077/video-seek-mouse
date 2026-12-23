@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sidebtn-clean</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; }
+  video { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: contain; }
+</style>
+</head>
+<body>
+<video id="v" src="/sample.mp4" controls muted playsinline preload="auto"></video>
+<script>
+(() => {
+  const q = new URLSearchParams(location.search);
+  const mode = q.get('mode') || 'X';
+  document.title = 'sidebtn-' + mode;
+  function send(kind, extra) {
+    const data = Object.assign({ kind, mode, href: location.href, t: Date.now() }, extra || {});
+    try { navigator.sendBeacon('/log', JSON.stringify(data)); } catch (_) {}
+  }
+  const v = document.getElementById('v');
+  v.addEventListener('ratechange', () => send('rate', { rate: v.playbackRate }));
+  if (q.get('autoplay') === '1') setTimeout(() => { try { v.muted = true; v.play().catch(() => {}); } catch (_) {} }, 300);
+  for (const t of ['pointerdown', 'mousedown', 'mouseup', 'pointerup', 'click']) {
+    addEventListener(t, (e) => {
+      if (e.button !== 0) return;
+      send('mev', { type: t, button: e.button, buttons: e.buttons, prevented: e.defaultPrevented });
+    }, true);
+  }
+  history.replaceState({ s: 0 }, '', location.pathname + '?mode=' + mode + '&s=0');
+  history.pushState({ s: 1 }, '', location.pathname + '?mode=' + mode + '&s=1');
+  addEventListener('popstate', (e) => send('popstate', { state: e.state }));
+  send('load');
+
+  const navAfter = parseInt(q.get('navAfter') || '0', 10);
+  const navTo = q.get('navTo') || '';
+  let navigated = false;
+  const lastRestored = { key: '' };
+
+  // 观察扩展注入的 toast host（[popover] + open shadow DOM）
+  let lastKey = '';
+  let tick = 0;
+  const round = (n) => Math.round(Number(n) * 100) / 100;
+  setInterval(() => {
+    tick += 1;
+    const h = document.querySelector('[popover]');
+    if (!h) return;
+    const sr = h.shadowRoot;
+    const el = sr && sr.querySelector ? sr.querySelector('.sidebtn-osd') : null;
+    const fxe = sr && sr.querySelector ? sr.querySelector('.sidebtn-fx') : null;
+    const plainText = el ? (el.textContent || '').trim() : (sr ? (sr.textContent || '').trim() : '');
+    const txt = el && el.dataset && el.dataset.text ? el.dataset.text : plainText;
+    const icon = el && el.dataset ? (el.dataset.icon || '') : '';
+    const iconEl = el && el.querySelector ? el.querySelector('.sidebtn-icon i') : null;
+    const iconAnim = iconEl ? getComputedStyle(iconEl).animationName : '';
+    const open = h.matches(':popover-open');
+    if (!open || !txt) return;
+    const cs = getComputedStyle(h);
+    const es = el ? getComputedStyle(el) : null;
+    const style = es ? {
+      bg: es.backgroundColor, bgImage: es.backgroundImage, color: es.color,
+      borderColor: es.borderTopColor, borderWidth: es.borderTopWidth,
+      radius: es.borderTopLeftRadius, fontSize: es.fontSize,
+      fontFamily: es.fontFamily, opacity: es.opacity, boxShadow: es.boxShadow,
+      backdrop: es.backdropFilter || es.webkitBackdropFilter,
+    } : null;
+    const anim = es ? es.animationName : '';
+    const fxClass = fxe ? String(fxe.className) : '';
+    const fxFx = fxe ? getComputedStyle(fxe, '::before').animationName : '';
+    const layout = es ? {
+      left: es.left, top: es.top, transform: es.transform,
+      width: round(es.width), height: round(es.height),
+    } : null;
+    const key = [mode, txt, plainText, icon, iconAnim, cs.display, cs.visibility, cs.opacity,
+      es ? es.opacity : '', es ? es.backgroundColor : '', es ? es.backgroundImage : '',
+      es ? es.color : '', es ? es.borderTopColor : '', es ? es.borderTopLeftRadius : '',
+      es ? es.fontSize : '', es ? es.backdropFilter : '', anim, fxClass, fxFx,
+      es ? es.left : '', es ? es.top : '', es ? es.transform : ''].join('|');
+    if (key !== lastKey) {
+      lastKey = key;
+      send('osdstate', {
+        text: txt, plainText, icon, iconAnim, open, display: cs.display, visibility: cs.visibility, opacity: cs.opacity,
+        style, anim, fxClass, fxFx, layout,
+        edit: el && el.classList ? el.classList.contains('editing') : false,
+      });
+      if (navAfter > 0 && navTo && !navigated && txt) {
+        navigated = true;
+        send('navigating', { to: navTo, afterMs: navAfter });
+        setTimeout(() => { location.href = navTo; }, navAfter);
+      }
+    }
+    if (tick % 4 === 0) {
+      const handle = sr && sr.querySelector ? sr.querySelector('.sidebtn-edit-handle') : null;
+      const bar = sr && sr.querySelector ? sr.querySelector('.sidebtn-edit-bar') : null;
+      const bd = sr && sr.querySelector ? sr.querySelector('.sidebtn-badge') : null;
+      const r = el ? el.getBoundingClientRect() : null;
+      const hr = handle ? handle.getBoundingClientRect() : null;
+      const br = bar ? bar.getBoundingClientRect() : null;
+      const bdr = bd ? bd.getBoundingClientRect() : null;
+      const bcs = bd ? getComputedStyle(bd) : null;
+      const inner = el && el.querySelector ? el.querySelector('.sidebtn-osd-inner') : null;
+      const ir = inner ? inner.getBoundingClientRect() : null;
+      const ics = inner ? getComputedStyle(inner) : null;
+      send('osdprobe', {
+        text: txt, innerOpacity: es ? es.opacity : '', fxClass, anim,
+        rect: r ? [round(r.left), round(r.top), round(r.width), round(r.height)] : null,
+        handle: hr ? [round(hr.left), round(hr.top), round(hr.width), round(hr.height)] : null,
+        bar: br ? [round(br.left), round(br.top), round(br.width), round(br.height)] : null,
+        badge: bd ? { text: bd.textContent, cls: bd.className, opacity: bcs.opacity, rect: bdr ? [round(bdr.left), round(bdr.top), round(bdr.width), round(bdr.height)] : null } : null,
+        inner: inner ? { transform: ics.transform, rect: ir ? [round(ir.left), round(ir.top), round(ir.width), round(ir.height)] : null } : null,
+        vp: { sx: screenX, sy: screenY, iw: innerWidth, ih: innerHeight, dpr: devicePixelRatio, ox: outerWidth, oy: outerHeight },
+        edit: el && el.classList ? el.classList.contains('editing') : false,
+      });
+    }
+  }, 100);
+
+  setTimeout(() => send('alive', { ct: v.currentTime, dur: v.duration, ready: v.readyState }), 1200);
+})();
+</script>
+</body>
+</html>
