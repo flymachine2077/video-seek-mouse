@@ -3,8 +3,8 @@
 用鼠标侧键控制网页视频：短按快进/快退，长按倍速或连续倒带。支持 Microsoft Edge 和 Google Chrome。
 ## 支持的视频网站
 
-适用于所有包含 HTML5 video 的网页
-已验证：bilibili、douyin、youtube、x、youku、iqiyi等主流视频网站
+适用于所有包含 HTML5 video 的网页。
+已验证：bilibili、douyin、youtube、x、youku、iqiyi等主流视频网站。
 
 ## 安装
 
