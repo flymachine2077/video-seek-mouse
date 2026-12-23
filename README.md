@@ -6,11 +6,11 @@
 
 ### 从商店安装
 
-扩展上架后，可在 Microsoft Edge Add-ons 搜索「鼠标侧键倍速」安装。
+在 Chrome Webstore 搜索「鼠标侧键倍速」安装。
 
 ### 手动安装（Edge / Chrome）
 
-1. 下载 Release 中的 `mouse-side-button-speed-1.0-edge.zip` 并解压，或获取本项目源码。
+1. 下载 Release 中的 `mouse-side-button-speed-X.0.zip` 并解压，或获取本项目源码。
 2. 打开 `edge://extensions` 或 `chrome://extensions`，开启「开发人员模式」。
 3. 点击「加载已解压的扩展程序」：
    - 使用 Release 包：选择解压后包含 `manifest.json` 的文件夹；
