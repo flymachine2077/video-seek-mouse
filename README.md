@@ -1,12 +1,22 @@
-# 鼠标侧键倍速
+<div align="center">
 
-用鼠标侧键控制网页视频：短按快进/快退，长按倍速或连续倒带。支持 Microsoft Edge 和 Google Chrome。
+  <h1>Video-Seek-Mouse</h1>
+  <img src="store/logo-128.png" width="50" alt="图标">
+
+  [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+  [![Install](https://img.shields.io/badge/install-Edge%20%2F%20Chrome-4285F4.svg)](https://github.com/flymachine2077/video-seek-mouse/releases)
+
+  <p>用鼠标侧键控制网页视频：短按快进/快退，长按倍速或连续倒带。支持 Edge 和 Chrome。</p>
+
+  <img src="store/screenshots/01-side-buttons.png" width="860" alt="预览">
+
 
 ## 安装
+</div>
 
-### 从商店安装
+### 从Chrome商店安装
 
-扩展上架后，可在 Microsoft Edge Add-ons 搜索「鼠标侧键倍速」安装。
+扩展上架后，可在 应用商店 搜索「`鼠标侧键倍速`」安装。
 
 ### 手动安装（Edge / Chrome）
 
@@ -18,15 +28,19 @@
 4. 打开包含视频的网页即可使用；点击工具栏的扩展图标打开设置。
 5. 更新后，在扩展管理页点击「重新加载」，再刷新已打开的视频页（`Ctrl+F5`）。
 
-使用 `file://` 本地视频时，需要在扩展详情页开启「允许访问文件 URL」。
+使用 `file://` 本地视频时，需要在扩展详情页开启「`允许访问文件 URL`」。
+<div align="center">
+
 
 ## 使用
 
+</div>
+
 - **前进侧键（鼠标 button 4）**：
   - 短按：快进设定的秒数；
-  - 长按：进入倍速，滚动滚轮可调速；
-  - 长按倍速期间按鼠标左键：锁定倍速，松开侧键后仍保持；
-  - 再次长按前进侧键：解锁倍速。
+  - 长按：进入倍速，`滚动滚轮可调速`；
+  - 长按倍速期间按`鼠标左键`：锁定倍速，松开侧键后仍保持；
+  - 再次长按前侧键：解锁倍速。
 - **后退侧键（鼠标 button 3）**：
   - 短按：快退设定的秒数；
   - 长按：连续倒带，松手停止。
@@ -34,7 +48,15 @@
 - **设置**：点击工具栏扩展图标打开设置，修改后自动保存并立即生效。
   - 「全局设置」：跳转秒数、长按判定、倒带参数、倍速范围、toast、动画、视频判定与调试日志。
   - 「单独网站设置」：禁用当前网站的扩展、启用本站独立配置、单独保存本站 toast 位置与大小、清除本站记住的倍速。
+  - 最高倍速为`10倍`，最低倍速为`0.3倍`。
 - **恢复默认**：点击设置底部的「恢复默认」，会同时清空网站独立配置和记忆倍速。
+---
+<div align="center">
+
+
+# 了解更多
+
+</div>
 
 ## 实现原理
 
