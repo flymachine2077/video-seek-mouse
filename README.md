@@ -18,6 +18,7 @@
 
 扩展上架后，可在 Edge / Chrome 应用商店 搜索「`鼠标侧键倍速`」安装。
 [![Edge](https://img.shields.io/badge/Edge-%E5%BA%94%E7%94%A8%E5%95%86%E5%BA%97-green.svg)](https://microsoftedge.microsoft.com/addons/detail/%E9%BC%A0%E6%A0%87%E4%BE%A7%E9%94%AE%E5%80%8D%E9%80%9F/dlbebanjcadmlopdjiliccobpjoggfhh)
+[![Chrome](https://img.shields.io/badge/Chrome-%E5%BA%94%E7%94%A8%E5%95%86%E5%BA%97-red.svg)]([https://microsoftedge.microsoft.com/addons/detail/%E9%BC%A0%E6%A0%87%E4%BE%A7%E9%94%AE%E5%80%8D%E9%80%9F/dlbebanjcadmlopdjiliccobpjoggfhh](https://chromewebstore.google.com/detail/%E9%BC%A0%E6%A0%87%E4%BE%A7%E9%94%AE%E5%80%8D%E9%80%9F/bkghkcjkcgknlaenlkanjjkmoingikem))
 
 ## 手动安装
 ### Edge / Chrome 扩展 (推荐)
