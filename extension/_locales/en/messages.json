@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Mouse Side Button Speed",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Control HTML5 videos with mouse side buttons: seek, hold for speed, scroll to adjust, lock speed, and per-site settings.",
+    "description": "Short description shown in the store and extension management"
+  },
+  "actionTitle": {
+    "message": "Mouse Side Button Speed Settings",
+    "description": "Toolbar button tooltip"
+  }
+}

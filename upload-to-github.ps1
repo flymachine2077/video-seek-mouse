@@ -20,7 +20,7 @@ param(
     [string]$Token = $env:GITHUB_TOKEN,
     [string]$GitName = '',
     [string]$GitEmail = '',
-    [string]$CommitMessage = 'Release 1.0'
+    [string]$CommitMessage = 'Release 1.0.1'
 )
 
 $ErrorActionPreference = 'Stop'

@@ -22,7 +22,7 @@
 ## 手动安装
 ### Edge / Chrome 扩展 (推荐)
 
-1. 下载 Release 中的 `video-seek-mouse-browserplugin-X.0.zip` 并解压，或获取本项目源码。
+1. 下载 Release 中的 `video-seek-mouse-browserplugin-1.0.1.zip` 并解压，或获取本项目源码。
 2. 打开 `edge://extensions` 或 `chrome://extensions`，开启「开发人员模式」。
 3. 点击「加载已解压的扩展程序」：
    - 使用 Release 包：选择解压后包含 `manifest.json` 的文件夹；
@@ -36,7 +36,7 @@
 1. 在 Edge 或 Chrome 中安装 Tampermonkey 扩展。
 2. 点击浏览器工具栏的 Tampermonkey 图标 → 管理面板 / Dashboard。
 3. 点击 `添加新脚本 / Create a new script`。
-4. 删除编辑器里的默认模板，把 `video-seek-mouse-tampermonkey-X.0.js` 的全部内容（包括开头的 // ==UserScript== 元数据）粘贴进去。
+4. 删除编辑器里的默认模板，把 `video-seek-mouse-tampermonkey-1.0.1.js` 的全部内容（包括开头的 // ==UserScript== 元数据）粘贴进去。
 5. 按 Ctrl+S 保存。
 6. 打开包含视频的网页并刷新页面，脚本会自动生效。
 

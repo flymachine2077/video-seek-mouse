@@ -1,8 +1,8 @@
-# Microsoft Edge Add-ons 提交资料（1.0）
+# Microsoft Edge Add-ons 提交资料（1.0.1）
 
 ## 上传文件
 
-- 扩展包：Release 附件 `video-seek-mouse-1.0.zip`（本地构建输出在 `dist/`；`manifest.json` 位于 ZIP 根目录）
+- 扩展包：Release 附件 `video-seek-mouse-browserplugin-1.0.1.zip`（本地构建输出在 `dist/`；`manifest.json` 位于 ZIP 根目录）
 - 商店 Logo：`store/logo-128.png`（128×128，1:1）
 - 屏幕截图（5 张，均为 1280×800、24 位 RGB PNG、无透明层）：
   - `store/screenshots/01-side-buttons.png`
@@ -20,7 +20,7 @@
 - 制作人：F1YM4ch1n3
 - 短描述（来自 manifest）：鼠标侧键直接控制网页视频：短按 ±5 秒；长按倍速（滚轮 0.3~5×）/ 可调倒带；iframe 内嵌播放器支持；按网站独立配置/禁用/记住锁定倍速；锁定常驻徽标；toast 自由宽高（最小尺寸）与独立动画开关
 - 分类：Productivity（效率）
-- 主要语言：中文（简体）
+- 主要语言：中文（简体）、English（扩展包包含 `_locales/zh_CN` 与 `_locales/en`）
 - 隐私政策：扩展不收集、不传输用户数据；设置仅保存在浏览器本地 `chrome.storage.local`
 
 ## 长描述（可直接粘贴）
@@ -81,7 +81,7 @@
 
 ## 提交前检查
 
-- [ ] 上传 `video-seek-mouse-1.0.zip`（Release 附件 / 本地 `dist/`）
+- [ ] 上传 `video-seek-mouse-browserplugin-1.0.1.zip`（Release 附件 / 本地 `dist/`）
 - [ ] 上传 `store/logo-128.png` 作为 Extension logo
 - [ ] 上传 `store/screenshots/` 下的 5 张屏幕截图
 - [ ] 上传 `store/promo-small-440x280.png` 作为小型宣传图块

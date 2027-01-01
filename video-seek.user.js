@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         鼠标侧键倍速
 // @namespace    https://local.videoseek/
-// @version      1.0
+// @version      1.0.1
 // @description  鼠标侧键直接控制网页视频：短按 ±5 秒；长按倍速（滚轮 0.3~5×）/ 可调倒带；左键锁定、再长按继续倍速松开解锁；接管播放器自带倍速；倍速 toast 融入播放器（全屏/网页全屏/画中画）；iframe 内嵌播放器支持；按网站独立配置/禁用/每站记住锁定倍速；锁定常驻徽标；toast 自由宽高与独立动画开关
 // @author       F1YM4ch1n3
 // @match        *://*/*
